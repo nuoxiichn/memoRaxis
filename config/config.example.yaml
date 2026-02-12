@@ -14,3 +14,6 @@ embedding:
 database:
   url: postgresql://postgres:password@localhost:5432/simplememory
   qdrant_url: http://localhost:6333/dashboard
+  memgraph_url: bolt://localhost:7687
+  memgraph_username: memgraph
+  memgraph_password: your-password
