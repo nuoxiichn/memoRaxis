@@ -1,0 +1,34 @@
+llm_config:
+  model: deepseek-chat
+  model_endpoint_type: openai
+  model_endpoint: https://api.deepseek.com/v1
+  context_window: 64000
+
+build_embeddings_for_memory: true
+
+embedding_config:
+  embedding_model: nomic-embed-text
+  embedding_endpoint: http://localhost:11434
+  embedding_endpoint_type: ollama
+  embedding_dim: 768
+  is_local_model: true
+
+meta_agent_config:
+  agents:
+    - core_memory_agent
+    - resource_memory_agent
+    - semantic_memory_agent
+    - episodic_memory_agent
+    - procedural_memory_agent
+    - knowledge_memory_agent
+    - reflexion_agent
+    - background_agent
+  # memory:
+  #   core:
+  #     - label: human
+  #       value: ""
+  #     - label: persona
+  #       value: "I am a helpful assistant."
+  #   decay:
+  #     fade_after_days: 30
+  #     expire_after_days: 90

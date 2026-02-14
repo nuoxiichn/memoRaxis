@@ -17,3 +17,7 @@ database:
   memgraph_url: bolt://localhost:7687
   memgraph_username: memgraph
   memgraph_password: your-password
+
+mirix:
+  api_key: YOUR_MIRIX_API_KEY
+  base_url: http://localhost:8531
