@@ -37,9 +37,9 @@ BASE_TEMPLATES = {
         'system': SYSTEM_MESSAGE,
         'memorize': 'Dialogue between User and Assistant {time_stamp} \\n<User> The following context is the examples I have learned: \n{context}\n <Assistant> I have learned the examples and I will answer the question you ask.',
         'query': {
-            'long_context_agent': "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {{label}}\" and nothing else. \n\n{question} \n\n label:",
-            'rag_agent': "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {{label}}\" and nothing else. \n\nQuestion:{question} \n\n label:",
-            'agentic_memory_agent': "Search Archival Memory and use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"label: {{label}}\" and nothing else. \n\n{question} \n\n label:"
+            'long_context_agent': "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"{{label}}\" and nothing else. \n\n{question} \n\n label:",
+            'rag_agent': "Use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"{{label}}\" and nothing else. \n\nQuestion:{question} \n\n label:",
+            'agentic_memory_agent': "Search Archival Memory and use the provided mapping from the context to numerical label to assign a numerical label to the context. Only output \"{{label}}\" and nothing else. \n\n{question} \n\n label:"
         }
     },
     
