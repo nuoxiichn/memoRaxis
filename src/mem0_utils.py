@@ -8,8 +8,6 @@ logger = get_logger()
 
 def get_mem0_config(
     collection_name: str,
-    qdrant_host: Optional[str] = None,
-    qdrant_port: int = 6333,
     include_graph: bool = False,
     memgraph_url: Optional[str] = None,
     memgraph_username: Optional[str] = None,
@@ -18,18 +16,18 @@ def get_mem0_config(
     """Build the Mem0 configuration and optionally attach graph storage."""
     conf = get_config()
 
-    if qdrant_host is None:
-        qdrant_url = conf.database.get("qdrant_url")
-        if qdrant_url:
-            try:
-                parsed = urlparse(qdrant_url)
-                qdrant_host = parsed.hostname
-                if parsed.port:
-                    qdrant_port = parsed.port
-            except Exception as e:
-                logger.warning(f"Failed to parse qdrant_url from config: {e}")
-
-    qdrant_host = qdrant_host or "localhost"
+    qdrant_host = "localhost"
+    qdrant_port = 6333
+    
+    qdrant_url = conf.database.get("qdrant_url")
+    if qdrant_url:
+        try:
+            parsed = urlparse(qdrant_url)
+            qdrant_host = parsed.hostname or "localhost"
+            if parsed.port:
+                qdrant_port = parsed.port
+        except Exception as e:
+            logger.warning(f"Failed to parse qdrant_url from config: {e}")
 
     llm_provider = conf.llm.get("provider", "openai")
     embed_provider = conf.embedding.get("provider", "openai")

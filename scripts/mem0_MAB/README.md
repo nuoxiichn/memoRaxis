@@ -1,6 +1,6 @@
 # MemoryAgentBench Evaluation with Mem0
 
-本目录包含了一套完整的工具链，用于使用 Mem0 (基于 Qdrant) 对 MemoryAgentBench (MAB) 数据集进行摄取、推理和评估。
+本目录包含了一套完整的工具链，用于使用 Mem0 对 MemoryAgentBench (MAB) 数据集进行摄取、推理和评估。
 
 ## 目录结构
 
@@ -16,11 +16,19 @@
 在使用本工具链之前，请确保已满足以下条件：
 
 1.  **Python 依赖**: 安装项目根目录 `requirements.txt` 中的依赖，特别是 `mem0ai` 和 `qdrant-client`。
-2.  **Qdrant 服务**: 确保 Qdrant 正在运行。可以使用 Docker 启动：
+2.  **Qdrant 服务**: 确保 Qdrant 正在运行。可以使用 Docker Compose 启动：
     ```bash
-    docker run -p 6333:6333 qdrant/qdrant
+    # 在本目录下运行
+    docker-compose up -d
     ```
-3.  **OpenAI API Key**: 确保环境变量 `OPENAI_API_KEY` 已设置，因为推理过程需要调用 LLM。
+    这将启动 Qdrant 服务，默认监听 `localhost:6333`。
+
+3.  **配置 (Config)**: 
+    *   复制 `config/config.example.yaml` 到 `config/config.yaml`。
+    *   在 `config.yaml` 中配置 LLM 和 Embedding 提供商。
+    *   `database` 部分的 `qdrant_url` 默认为 `http://localhost:6333`。如果使用默认 Docker 配置，此项可以直接使用或省略（省略则默认为 `localhost:6333`）。
+
+4.  **OpenAI API Key**: 确保在配置文件或环境变量中设置了正确的 API Key。
 
 ---
 

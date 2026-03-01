@@ -25,10 +25,15 @@ def evaluate_adaptor(name: str, adaptor, questions: list, limit: int, template_n
     target_questions = questions if limit == -1 else questions[:limit]
     total = len(target_questions)
     
-    query_template = get_template(template_name, template_type, agent_type)
+    if template_name:
+        query_template = get_template(template_name, template_type, agent_type)
+    
     for i, q in enumerate(target_questions):
         logger.info(f"[{name}] Running Q{i+1}/{total}: {q}")
-        formatted_q = query_template.format(question=q)
+        if template_name:
+            formatted_q = query_template.format(question=q)
+        else:
+            formatted_q = q
         try:
             res: AdaptorResult = adaptor.run(formatted_q)
             results.append({
@@ -43,9 +48,9 @@ def evaluate_adaptor(name: str, adaptor, questions: list, limit: int, template_n
             results.append({"question": q, "error": str(e)})
     return results
 
-def setup_mem0_and_llm(collection_name: str, qdrant_host: str, qdrant_port: int):
+def setup_mem0_and_llm(collection_name: str):
     logger.info(f"Using collection: {collection_name} for evaluation")
-    mem0_config = get_mem0_config(collection_name, qdrant_host, qdrant_port)
+    mem0_config = get_mem0_config(collection_name)
     try:
         mem0_inst = Memory.from_config(mem0_config)
     except Exception as e:
@@ -85,7 +90,7 @@ def save_results(final_report: dict, task_name: str, instance_idx: int, output_s
 
 # --- Main Evaluation Logic ---
 
-def evaluate_one_instance(task: str, instance_idx: int, adaptors_to_run: List[str], limit: int, output_suffix: str = "", qdrant_host: str = None, qdrant_port: int = 6333):
+def evaluate_one_instance(task: str, instance_idx: int, adaptors_to_run: List[str], limit: int, output_suffix: str = ""):
     logger.info(f"=== Evaluating {task} Instance {instance_idx} (Mem0) ===")
     
     # Task specific configuration
@@ -132,7 +137,10 @@ def evaluate_one_instance(task: str, instance_idx: int, adaptors_to_run: List[st
             logger.error(f"Error loading instance {instance_idx}: {e}")
             return
         collection_name = f"mem0_long_range_{instance_idx}"
-        template_name = "infbench_sum"
+        if instance_idx >= 100:
+            template_name = "detective_qa"
+        else:
+            template_name = None
 
     elif task == "Test_Time_Learning":
         data_path = f"MemoryAgentBench/preview_samples/Test_Time_Learning/instance_{instance_idx}.json"
@@ -157,7 +165,7 @@ def evaluate_one_instance(task: str, instance_idx: int, adaptors_to_run: List[st
         return
 
     # Setup Memory and LLM
-    memory, llm = setup_mem0_and_llm(collection_name, qdrant_host, qdrant_port)
+    memory, llm = setup_mem0_and_llm(collection_name)
     if not memory or not llm:
         return
 
@@ -206,8 +214,6 @@ def main():
     parser.add_argument("--limit", type=int, default=5, help="Number of questions to run (-1 for all)")
     parser.add_argument("--instance_idx", type=str, default="0", help="Index range (e.g., '0-5', '1,3')")
     parser.add_argument("--output_suffix", type=str, default="", help="Suffix for output filename")
-    parser.add_argument('--qdrant_host', type=str, default=None, help='Qdrant host')
-    parser.add_argument('--qdrant_port', type=int, default=6333, help='Qdrant port')
     
     args = parser.parse_args()
 
@@ -217,7 +223,7 @@ def main():
     logger.info(f"Target adaptors: {args.adaptor}")
 
     for idx in indices:
-        evaluate_one_instance(args.task, idx, args.adaptor, args.limit, args.output_suffix, args.qdrant_host, args.qdrant_port)
+        evaluate_one_instance(args.task, idx, args.adaptor, args.limit, args.output_suffix)
 
 if __name__ == "__main__":
     main()

@@ -166,7 +166,7 @@ def ingest_one_instance(dataset: str, instance_idx: int, args):
     collection_name = f"{config['collection_prefix']}_{instance_idx}"
     logger.info(f"Ingesting {len(chunks)} chunks into collection: {collection_name}")
     
-    mem0_config = get_mem0_config(collection_name, args.qdrant_host, args.qdrant_port)
+    mem0_config = get_mem0_config(collection_name)
     try:
         memory = Memory.from_config(mem0_config)
     except Exception as e:
@@ -220,8 +220,6 @@ def main():
     
     # Common Args
     parser.add_argument("--instance_idx", type=str, default="0", help="Index range (e.g., '0', '0-5', '1,3')")
-    parser.add_argument('--qdrant_host', type=str, default=None, help='Qdrant host (e.g. localhost)')
-    parser.add_argument('--qdrant_port', type=int, default=6333, help='Qdrant port')
     parser.add_argument('--force', action='store_true', help='Force re-ingestion even if data exists')
     
     # Specific Args (Optional, will default based on dataset if not provided)
