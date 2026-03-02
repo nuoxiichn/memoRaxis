@@ -3,13 +3,20 @@
 
 import argparse
 import logging
+import os
+import re
 import sys
 import time
 from pathlib import Path
 from typing import Any, Dict, List
 
+try:
+    from neo4j import GraphDatabase
+except ImportError:
+    GraphDatabase = None 
+
 # Allow imports from the project root
-sys.path.append(str(Path(__file__).resolve().parents[3]))
+sys.path.append(str(Path(__file__).resolve().parents[2]))
 
 from mem0 import Memory  # type: ignore
 
@@ -32,11 +39,6 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Mem0G graph and vector sanity checks")
     parser.add_argument("--collection", default="mem0g_debug_collection", help="Qdrant collection name")
     parser.add_argument("--user", default="mem0g_debug_user", help="User identifier used for the run")
-    parser.add_argument("--qdrant-host", dest="qdrant_host", default=None, help="Override Qdrant host")
-    parser.add_argument("--qdrant-port", dest="qdrant_port", type=int, default=6333, help="Override Qdrant port")
-    parser.add_argument("--memgraph-url", dest="memgraph_url", default=None, help="Override Memgraph bolt URL")
-    parser.add_argument("--memgraph-username", dest="memgraph_username", default=None, help="Override Memgraph username")
-    parser.add_argument("--memgraph-password", dest="memgraph_password", default=None, help="Override Memgraph password")
     parser.add_argument("--skip-add", action="store_true", help="Skip adding sample memories")
     parser.add_argument("--skip-search", action="store_true", help="Skip search validation")
     parser.add_argument("--reset", action="store_true", help="Reset the user namespace before running")
@@ -79,6 +81,105 @@ def summarize_records(label: str, raw: Any) -> None:
         rel = relation.get("relation")
         target = relation.get("target")
         print(f"  (relation {idx}) {source} --[{rel}]--> {target}")
+
+
+def sanitize_db_name(name: str) -> str:
+    # Neo4j DB names: lowercase ascii letters, digits, dots and dashes.
+    candidate = (name or "neo4j").strip().lower().replace("_", "-")
+    candidate = re.sub(r"[^a-z0-9.-]", "-", candidate)
+    candidate = candidate.strip(".-")
+    return candidate or "neo4j"
+
+
+def ensure_graph_database(uri: str, user: str, password: str, database: str) -> str:
+    """Ensure target database exists and return the database to use."""
+    if GraphDatabase is None:
+        print("⚠ neo4j driver unavailable; fallback to default database 'neo4j'.")
+        return "neo4j"
+
+    target_db = sanitize_db_name(database)
+    try:
+        with GraphDatabase.driver(uri, auth=(user, password)) as driver:
+            with driver.session(database="system") as system_session:
+                dbs = [record["name"] for record in system_session.run("SHOW DATABASES")]
+                if target_db not in dbs:
+                    try:
+                        system_session.run(f"CREATE DATABASE `{target_db}`")
+                        print(f"✓ Created database: {target_db}")
+                    except Exception as exc:
+                        print(f"⚠ Could not create database '{target_db}', fallback to 'neo4j': {exc}")
+                        target_db = "neo4j"
+                else:
+                    print(f"✓ Database exists: {target_db}")
+    except Exception as exc:
+        print(f"⚠ Could not verify/create database '{target_db}', fallback to 'neo4j': {exc}")
+        target_db = "neo4j"
+
+    return target_db
+
+
+def inspect_graph_connection(config: Dict[str, Any], target_db: str) -> None:
+    """Validate Neo4j connection and inspect graph content."""
+    print_header("Step 3.5: Inspect Graph Connection")
+
+    if GraphDatabase is None:
+        print("⚠ Neo4j driver not available (pip install neo4j).")
+        return
+
+    graph_conf = config.get("graph_store", {}).get("config", {})
+    uri = graph_conf.get("url")
+    user = graph_conf.get("username")
+    password = graph_conf.get("password")
+
+    if not (uri and user and password):
+        print("⚠ Graph store configuration missing or incomplete.")
+        return
+
+    try:
+        with GraphDatabase.driver(uri, auth=(user, password)) as driver:
+            driver.verify_connectivity()
+            print(f"✓ Connected to Neo4j at {uri}")
+
+            with driver.session() as session:
+                # 1. List databases
+                try:
+                    # 'SHOW DATABASES' is standard in Neo4j 4.x/5.x
+                    result = session.run("SHOW DATABASES")
+                    dbs = [record["name"] for record in result]
+                    print(f"  Found {len(dbs)} databases: {', '.join(dbs[:5])}{'...' if len(dbs) > 5 else ''}")
+                except Exception as e:
+                    print(f"  ⚠ Could not list databases: {e}")
+
+                # Check if target_db actually exists in the list
+                if "dbs" in locals() and target_db not in dbs and "system" not in dbs:
+                    print(f"  ⚠ Target database '{target_db}' not found in server.")
+                
+                print(f"  Inspect nodes in database: {target_db}")
+                # We need a new session for a specific DB if it's not the default
+                # But let's try generic query first.
+                
+                # For safety, use a separate session for the targeted DB query
+                try:
+                    with driver.session(database=target_db) as db_session:
+                        result = db_session.run("MATCH (n) RETURN n LIMIT 20")
+                        nodes = list(result)
+                        print(f"  Found {len(nodes)} sample nodes in '{target_db}':")
+                        for record in nodes:
+                            node = record["n"]
+                            labels = list(node.labels)
+                            props = dict(node)
+                            print(f"    - Labels: {labels}, Props: {props}")
+                            
+                        # Count total
+                        count_res = db_session.run("MATCH (n) RETURN count(n) as count")
+                        total = count_res.single()["count"]
+                        print(f"  Total nodes in '{target_db}': {total}")
+                except Exception as e:
+                    print(f"  ⚠ Failed to query database '{target_db}': {e}")
+
+    except Exception as exc:
+        print(f"✗ Graph connection failed: {exc}")
+        LOGGER.exception("Graph connection error")
 
 
 def add_sample_memories(mem0g: Mem0G) -> None:
@@ -148,15 +249,13 @@ def main() -> None:
     configure_logging(args.verbose)
 
     print_header("Step 1: Build configuration")
+    # Use a specific debug collection name that will be used as the database name
+    debug_collection = args.collection if args.collection else "mem0g_debug_db"
+    
     try:
         mem0_config = get_mem0_config(
-            collection_name=args.collection,
-            qdrant_host=args.qdrant_host,
-            qdrant_port=args.qdrant_port,
+            collection_name=debug_collection,
             include_graph=True,
-            memgraph_url=args.memgraph_url,
-            memgraph_username=args.memgraph_username,
-            memgraph_password=args.memgraph_password,
         )
     except Exception as exc:
         print(f"✗ Failed to load configuration: {exc}")
@@ -165,6 +264,21 @@ def main() -> None:
 
     print("Configuration preview:")
     print(mem0_config)
+
+    graph_conf = mem0_config.get("graph_store", {}).get("config", {})
+    neo4j_uri = graph_conf.get("url")
+    neo4j_user = graph_conf.get("username")
+    neo4j_password = graph_conf.get("password")
+    requested_db = sanitize_db_name(debug_collection)
+    selected_db = "neo4j"
+    if neo4j_uri and neo4j_user and neo4j_password:
+        selected_db = ensure_graph_database(neo4j_uri, neo4j_user, neo4j_password, requested_db)
+    os.environ["NEO4J_DATABASE"] = selected_db
+    print(f"Using Qdrant collection: {debug_collection}")
+    print(f"Using Neo4j database (derived from collection): {selected_db}")
+
+    # # Move inspection BEFORE initialization to debug connection issues
+    # inspect_graph_connection(mem0_config, target_db=selected_db)
 
     print_header("Step 2: Initialize Mem0G")
     try:
