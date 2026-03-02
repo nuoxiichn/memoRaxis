@@ -14,9 +14,9 @@ embedding:
 database:
   url: postgresql://postgres:password@localhost:5432/simplememory
   qdrant_url: http://localhost:6333/dashboard
-  memgraph_url: bolt://localhost:7687
-  memgraph_username: memgraph
-  memgraph_password: your-password
+  neo4j_url: bolt://localhost:7687
+  neo4j_username: neo4j
+  neo4j_password: password
 
 mirix:
   api_key: YOUR_MIRIX_API_KEY
