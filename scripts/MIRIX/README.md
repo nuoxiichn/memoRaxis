@@ -21,7 +21,25 @@
 
 ### 1.2 启动 MIRIX 服务 (Docker)
 
-MIRIX 依赖于 PostgreSQL, Redis 和后端 API 服务。请按照以下步骤启动服务：
+MIRIX 依赖于 PostgreSQL, Redis 和后端 API 服务。这些服务通常在 `MIRIX` 源代码仓库中通过 Docker 启动。
+
+**获取代码并启动服务:**
+
+```bash
+# 1. 克隆 MIRIX 仓库
+git clone https://github.com/Mirix-AI/MIRIX.git
+cd MIRIX
+
+# 2. 复制环境文件并配置 API Keys
+cp docker/env.example .env
+# 编辑 .env 文件，至少设置 OPENAI_API_KEY
+
+# 3. 启动所有服务 (首次运行会自动构建镜像)
+docker-compose up -d
+
+# 4. 验证服务状态
+docker-compose ps
+```
 
 **服务列表:**
 
@@ -31,20 +49,6 @@ MIRIX 依赖于 PostgreSQL, Redis 和后端 API 服务。请按照以下步骤�
 | **Redis Stack** | 6379 | 高性能缓存 & 向量搜索 |
 | **Mirix API** | 8531 | REST API 后端服务 |
 | **Dashboard** | 5173 | React Web 界面 |
-
-**快速启动:**
-
-```bash
-# 1. 复制环境文件并配置 API Keys
-cp docker/env.example .env
-# 编辑 .env 文件，至少设置 OPENAI_API_KEY
-
-# 2. 启动所有服务 (首次运行会自动构建镜像)
-docker-compose up -d
-
-# 3. 验证服务状态
-docker-compose ps
-```
 
 **访问入口:**
 - Dashboard: http://localhost:5173
