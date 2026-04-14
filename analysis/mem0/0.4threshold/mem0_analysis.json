@@ -1,0 +1,1344 @@
+{
+  "summary_by_dataset_round": [
+    {
+      "dataset": "acc_ret",
+      "round": "R1",
+      "n_qa": 2000,
+      "f1": 0.5290062616266075,
+      "em": 0.487,
+      "kp_recall": 0.5426315789473685,
+      "avg_steps": 1.0,
+      "avg_replan": 0.0,
+      "avg_tokens": 6310.65,
+      "avg_latency_s": 13.566684238270954
+    },
+    {
+      "dataset": "acc_ret",
+      "round": "R2",
+      "n_qa": 2000,
+      "f1": 0.5610331465810636,
+      "em": 0.4885,
+      "kp_recall": 0.5778947368421052,
+      "avg_steps": 3.6885,
+      "avg_replan": 0.0,
+      "avg_tokens": 8504.2755,
+      "avg_latency_s": 87.68353296703299
+    },
+    {
+      "dataset": "acc_ret",
+      "round": "R3",
+      "n_qa": 2000,
+      "f1": 0.5395390541669118,
+      "em": 0.475,
+      "kp_recall": 0.5626315789473684,
+      "avg_steps": 3.5965,
+      "avg_replan": 0.6165,
+      "avg_tokens": 17538.253,
+      "avg_latency_s": 154.09605263157894
+    },
+    {
+      "dataset": "conflict",
+      "round": "R1",
+      "n_qa": 800,
+      "f1": 0.0375689434940007,
+      "em": 0.0325,
+      "kp_recall": null,
+      "avg_steps": 1.0,
+      "avg_replan": 0.0,
+      "avg_tokens": 612.25125,
+      "avg_latency_s": 5.4340875
+    },
+    {
+      "dataset": "conflict",
+      "round": "R2",
+      "n_qa": 800,
+      "f1": 0.037255032495454324,
+      "em": 0.0325,
+      "kp_recall": null,
+      "avg_steps": 4.6375,
+      "avg_replan": 0.0,
+      "avg_tokens": 9009.00875,
+      "avg_latency_s": 79.82026819923371
+    },
+    {
+      "dataset": "conflict",
+      "round": "R3",
+      "n_qa": 800,
+      "f1": 0.02319194457594165,
+      "em": 0.01875,
+      "kp_recall": null,
+      "avg_steps": 3.2075,
+      "avg_replan": 1.0425,
+      "avg_tokens": 11463.92125,
+      "avg_latency_s": 162.34043824701195
+    },
+    {
+      "dataset": "long_range",
+      "round": "R1",
+      "n_qa": 171,
+      "f1": 0.08181884191631501,
+      "em": 0.36619718309859156,
+      "kp_recall": null,
+      "avg_steps": 1.0,
+      "avg_replan": 0.0,
+      "avg_tokens": 3719.3274853801167,
+      "avg_latency_s": 42.5608187134503
+    },
+    {
+      "dataset": "long_range",
+      "round": "R2",
+      "n_qa": 171,
+      "f1": 0.08686514783651765,
+      "em": 0.49295774647887325,
+      "kp_recall": null,
+      "avg_steps": 3.7660818713450293,
+      "avg_replan": 0.0,
+      "avg_tokens": 17580.269005847953,
+      "avg_latency_s": 183.28265734265733
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "n_qa": 171,
+      "f1": 0.09049638502117188,
+      "em": 0.4788732394366197,
+      "kp_recall": null,
+      "avg_steps": 3.3391812865497075,
+      "avg_replan": 0.40350877192982454,
+      "avg_tokens": 25385.456140350878,
+      "avg_latency_s": 206.72601694915255
+    },
+    {
+      "dataset": "ttl",
+      "round": "R1",
+      "n_qa": 500,
+      "f1": 0.004,
+      "em": 0.004,
+      "kp_recall": null,
+      "avg_steps": 1.0,
+      "avg_replan": 0.0,
+      "avg_tokens": 453.852,
+      "avg_latency_s": 6.87574
+    },
+    {
+      "dataset": "ttl",
+      "round": "R2",
+      "n_qa": 500,
+      "f1": 0.01,
+      "em": 0.01,
+      "kp_recall": null,
+      "avg_steps": 4.232,
+      "avg_replan": 0.0,
+      "avg_tokens": 6824.386,
+      "avg_latency_s": 96.95777301927194
+    },
+    {
+      "dataset": "ttl",
+      "round": "R3",
+      "n_qa": 500,
+      "f1": 0.018,
+      "em": 0.018,
+      "kp_recall": null,
+      "avg_steps": 3.218,
+      "avg_replan": 0.456,
+      "avg_tokens": 9915.87,
+      "avg_latency_s": 157.43669421487604
+    },
+    {
+      "dataset": "acc_ret",
+      "round": "ALL",
+      "n_qa": 6000,
+      "f1": 0.5431928207915276,
+      "em": 0.4835,
+      "kp_recall": 0.5610526315789474,
+      "avg_steps": 2.7616666666666667,
+      "avg_replan": 0.2055,
+      "avg_tokens": 10784.392833333333,
+      "avg_latency_s": 82.70209692279343
+    },
+    {
+      "dataset": "conflict",
+      "round": "ALL",
+      "n_qa": 2400,
+      "f1": 0.032671973521798896,
+      "em": 0.027916666666666666,
+      "kp_recall": null,
+      "avg_steps": 2.9483333333333333,
+      "avg_replan": 0.3475,
+      "avg_tokens": 7028.39375,
+      "avg_latency_s": 71.14697362110311
+    },
+    {
+      "dataset": "long_range",
+      "round": "ALL",
+      "n_qa": 513,
+      "f1": 0.08639345825800152,
+      "em": 0.4460093896713615,
+      "kp_recall": null,
+      "avg_steps": 2.7017543859649122,
+      "avg_replan": 0.13450292397660818,
+      "avg_tokens": 15561.684210526315,
+      "avg_latency_s": 133.98377314814815
+    },
+    {
+      "dataset": "ttl",
+      "round": "ALL",
+      "n_qa": 1500,
+      "f1": 0.010666666666666666,
+      "em": 0.010666666666666666,
+      "kp_recall": null,
+      "avg_steps": 2.816666666666667,
+      "avg_replan": 0.152,
+      "avg_tokens": 5731.369333333333,
+      "avg_latency_s": 79.599
+    }
+  ],
+  "token_growth": [
+    {
+      "dataset": "acc_ret",
+      "r1_avg_tokens": 6310.65,
+      "r2_avg_tokens": 8504.2755,
+      "r3_avg_tokens": 17538.253,
+      "r1_to_r3_growth_pct": 177.91515929420902
+    },
+    {
+      "dataset": "conflict",
+      "r1_avg_tokens": 612.25125,
+      "r2_avg_tokens": 9009.00875,
+      "r3_avg_tokens": 11463.92125,
+      "r1_to_r3_growth_pct": 1772.421044464997
+    },
+    {
+      "dataset": "long_range",
+      "r1_avg_tokens": 3719.3274853801167,
+      "r2_avg_tokens": 17580.269005847953,
+      "r3_avg_tokens": 25385.456140350878,
+      "r1_to_r3_growth_pct": 582.5281247788932
+    },
+    {
+      "dataset": "ttl",
+      "r1_avg_tokens": 453.852,
+      "r2_avg_tokens": 6824.386,
+      "r3_avg_tokens": 9915.87,
+      "r1_to_r3_growth_pct": 2084.8245683614928
+    }
+  ],
+  "special_cases_list": [
+    {
+      "dataset": "acc_ret",
+      "round": "R1",
+      "instance_idx": 1,
+      "fail_ratio": 0.62,
+      "error_count": 0,
+      "insuff_count": 62,
+      "total_qa": 100
+    },
+    {
+      "dataset": "acc_ret",
+      "round": "R1",
+      "instance_idx": 5,
+      "fail_ratio": 0.43,
+      "error_count": 0,
+      "insuff_count": 43,
+      "total_qa": 100
+    },
+    {
+      "dataset": "acc_ret",
+      "round": "R2",
+      "instance_idx": 0,
+      "fail_ratio": 0.6,
+      "error_count": 14,
+      "insuff_count": 46,
+      "total_qa": 100
+    },
+    {
+      "dataset": "acc_ret",
+      "round": "R2",
+      "instance_idx": 1,
+      "fail_ratio": 0.85,
+      "error_count": 11,
+      "insuff_count": 74,
+      "total_qa": 100
+    },
+    {
+      "dataset": "acc_ret",
+      "round": "R2",
+      "instance_idx": 3,
+      "fail_ratio": 0.46,
+      "error_count": 45,
+      "insuff_count": 1,
+      "total_qa": 100
+    },
+    {
+      "dataset": "acc_ret",
+      "round": "R2",
+      "instance_idx": 4,
+      "fail_ratio": 0.45,
+      "error_count": 45,
+      "insuff_count": 0,
+      "total_qa": 100
+    },
+    {
+      "dataset": "acc_ret",
+      "round": "R3",
+      "instance_idx": 0,
+      "fail_ratio": 0.9,
+      "error_count": 82,
+      "insuff_count": 8,
+      "total_qa": 100
+    },
+    {
+      "dataset": "acc_ret",
+      "round": "R3",
+      "instance_idx": 1,
+      "fail_ratio": 0.72,
+      "error_count": 3,
+      "insuff_count": 69,
+      "total_qa": 100
+    },
+    {
+      "dataset": "acc_ret",
+      "round": "R3",
+      "instance_idx": 4,
+      "fail_ratio": 0.52,
+      "error_count": 52,
+      "insuff_count": 0,
+      "total_qa": 100
+    },
+    {
+      "dataset": "acc_ret",
+      "round": "R3",
+      "instance_idx": 5,
+      "fail_ratio": 0.43,
+      "error_count": 43,
+      "insuff_count": 0,
+      "total_qa": 100
+    },
+    {
+      "dataset": "acc_ret",
+      "round": "R3",
+      "instance_idx": 16,
+      "fail_ratio": 0.64,
+      "error_count": 64,
+      "insuff_count": 0,
+      "total_qa": 100
+    },
+    {
+      "dataset": "long_range",
+      "round": "R1",
+      "instance_idx": 4,
+      "fail_ratio": 1.0,
+      "error_count": 0,
+      "insuff_count": 1,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R1",
+      "instance_idx": 6,
+      "fail_ratio": 1.0,
+      "error_count": 0,
+      "insuff_count": 1,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R1",
+      "instance_idx": 15,
+      "fail_ratio": 1.0,
+      "error_count": 0,
+      "insuff_count": 1,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R1",
+      "instance_idx": 19,
+      "fail_ratio": 1.0,
+      "error_count": 0,
+      "insuff_count": 1,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R1",
+      "instance_idx": 39,
+      "fail_ratio": 1.0,
+      "error_count": 0,
+      "insuff_count": 1,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R1",
+      "instance_idx": 44,
+      "fail_ratio": 1.0,
+      "error_count": 0,
+      "insuff_count": 1,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R1",
+      "instance_idx": 57,
+      "fail_ratio": 1.0,
+      "error_count": 0,
+      "insuff_count": 1,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R1",
+      "instance_idx": 58,
+      "fail_ratio": 1.0,
+      "error_count": 0,
+      "insuff_count": 1,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R1",
+      "instance_idx": 61,
+      "fail_ratio": 1.0,
+      "error_count": 0,
+      "insuff_count": 1,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R1",
+      "instance_idx": 82,
+      "fail_ratio": 1.0,
+      "error_count": 0,
+      "insuff_count": 1,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R1",
+      "instance_idx": 103,
+      "fail_ratio": 0.5,
+      "error_count": 0,
+      "insuff_count": 3,
+      "total_qa": 6
+    },
+    {
+      "dataset": "long_range",
+      "round": "R2",
+      "instance_idx": 7,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R2",
+      "instance_idx": 8,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R2",
+      "instance_idx": 9,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R2",
+      "instance_idx": 10,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R2",
+      "instance_idx": 11,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R2",
+      "instance_idx": 12,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R2",
+      "instance_idx": 13,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R2",
+      "instance_idx": 14,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R2",
+      "instance_idx": 15,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R2",
+      "instance_idx": 16,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R2",
+      "instance_idx": 17,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R2",
+      "instance_idx": 18,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R2",
+      "instance_idx": 19,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R2",
+      "instance_idx": 20,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R2",
+      "instance_idx": 41,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R2",
+      "instance_idx": 42,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R2",
+      "instance_idx": 43,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R2",
+      "instance_idx": 46,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R2",
+      "instance_idx": 47,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R2",
+      "instance_idx": 61,
+      "fail_ratio": 1.0,
+      "error_count": 0,
+      "insuff_count": 1,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R2",
+      "instance_idx": 71,
+      "fail_ratio": 1.0,
+      "error_count": 0,
+      "insuff_count": 1,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R2",
+      "instance_idx": 97,
+      "fail_ratio": 1.0,
+      "error_count": 0,
+      "insuff_count": 1,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R2",
+      "instance_idx": 101,
+      "fail_ratio": 1.0,
+      "error_count": 6,
+      "insuff_count": 0,
+      "total_qa": 6
+    },
+    {
+      "dataset": "long_range",
+      "round": "R2",
+      "instance_idx": 109,
+      "fail_ratio": 0.5,
+      "error_count": 0,
+      "insuff_count": 3,
+      "total_qa": 6
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 3,
+      "fail_ratio": 1.0,
+      "error_count": 0,
+      "insuff_count": 1,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 4,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 5,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 8,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 9,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 10,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 11,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 12,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 13,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 14,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 15,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 16,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 17,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 18,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 19,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 20,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 21,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 22,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 23,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 24,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 25,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 26,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 27,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 28,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 29,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 31,
+      "fail_ratio": 1.0,
+      "error_count": 0,
+      "insuff_count": 1,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 33,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 37,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 38,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 39,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 40,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 41,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 42,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 43,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 44,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 54,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 55,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 61,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 62,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 63,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 64,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 67,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 68,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 69,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 70,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 71,
+      "fail_ratio": 1.0,
+      "error_count": 1,
+      "insuff_count": 0,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 85,
+      "fail_ratio": 1.0,
+      "error_count": 0,
+      "insuff_count": 1,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 97,
+      "fail_ratio": 1.0,
+      "error_count": 0,
+      "insuff_count": 1,
+      "total_qa": 1
+    },
+    {
+      "dataset": "long_range",
+      "round": "R3",
+      "instance_idx": 106,
+      "fail_ratio": 0.8333333333333334,
+      "error_count": 5,
+      "insuff_count": 0,
+      "total_qa": 6
+    },
+    {
+      "dataset": "conflict",
+      "round": "R1",
+      "instance_idx": 0,
+      "fail_ratio": 0.57,
+      "error_count": 0,
+      "insuff_count": 57,
+      "total_qa": 100
+    },
+    {
+      "dataset": "conflict",
+      "round": "R1",
+      "instance_idx": 1,
+      "fail_ratio": 0.52,
+      "error_count": 0,
+      "insuff_count": 52,
+      "total_qa": 100
+    },
+    {
+      "dataset": "conflict",
+      "round": "R1",
+      "instance_idx": 2,
+      "fail_ratio": 0.77,
+      "error_count": 0,
+      "insuff_count": 77,
+      "total_qa": 100
+    },
+    {
+      "dataset": "conflict",
+      "round": "R1",
+      "instance_idx": 3,
+      "fail_ratio": 0.69,
+      "error_count": 0,
+      "insuff_count": 69,
+      "total_qa": 100
+    },
+    {
+      "dataset": "conflict",
+      "round": "R1",
+      "instance_idx": 5,
+      "fail_ratio": 0.64,
+      "error_count": 0,
+      "insuff_count": 64,
+      "total_qa": 100
+    },
+    {
+      "dataset": "conflict",
+      "round": "R1",
+      "instance_idx": 6,
+      "fail_ratio": 0.75,
+      "error_count": 0,
+      "insuff_count": 75,
+      "total_qa": 100
+    },
+    {
+      "dataset": "conflict",
+      "round": "R1",
+      "instance_idx": 7,
+      "fail_ratio": 0.67,
+      "error_count": 0,
+      "insuff_count": 67,
+      "total_qa": 100
+    },
+    {
+      "dataset": "conflict",
+      "round": "R2",
+      "instance_idx": 0,
+      "fail_ratio": 0.75,
+      "error_count": 0,
+      "insuff_count": 75,
+      "total_qa": 100
+    },
+    {
+      "dataset": "conflict",
+      "round": "R2",
+      "instance_idx": 1,
+      "fail_ratio": 0.91,
+      "error_count": 0,
+      "insuff_count": 91,
+      "total_qa": 100
+    },
+    {
+      "dataset": "conflict",
+      "round": "R2",
+      "instance_idx": 2,
+      "fail_ratio": 0.95,
+      "error_count": 0,
+      "insuff_count": 95,
+      "total_qa": 100
+    },
+    {
+      "dataset": "conflict",
+      "round": "R2",
+      "instance_idx": 3,
+      "fail_ratio": 0.98,
+      "error_count": 0,
+      "insuff_count": 98,
+      "total_qa": 100
+    },
+    {
+      "dataset": "conflict",
+      "round": "R2",
+      "instance_idx": 5,
+      "fail_ratio": 0.8,
+      "error_count": 0,
+      "insuff_count": 80,
+      "total_qa": 100
+    },
+    {
+      "dataset": "conflict",
+      "round": "R2",
+      "instance_idx": 6,
+      "fail_ratio": 0.85,
+      "error_count": 17,
+      "insuff_count": 68,
+      "total_qa": 100
+    },
+    {
+      "dataset": "conflict",
+      "round": "R2",
+      "instance_idx": 7,
+      "fail_ratio": 0.76,
+      "error_count": 0,
+      "insuff_count": 76,
+      "total_qa": 100
+    },
+    {
+      "dataset": "conflict",
+      "round": "R3",
+      "instance_idx": 0,
+      "fail_ratio": 0.84,
+      "error_count": 39,
+      "insuff_count": 45,
+      "total_qa": 100
+    },
+    {
+      "dataset": "conflict",
+      "round": "R3",
+      "instance_idx": 1,
+      "fail_ratio": 0.96,
+      "error_count": 49,
+      "insuff_count": 47,
+      "total_qa": 100
+    },
+    {
+      "dataset": "conflict",
+      "round": "R3",
+      "instance_idx": 2,
+      "fail_ratio": 0.95,
+      "error_count": 63,
+      "insuff_count": 32,
+      "total_qa": 100
+    },
+    {
+      "dataset": "conflict",
+      "round": "R3",
+      "instance_idx": 3,
+      "fail_ratio": 0.99,
+      "error_count": 33,
+      "insuff_count": 66,
+      "total_qa": 100
+    },
+    {
+      "dataset": "conflict",
+      "round": "R3",
+      "instance_idx": 4,
+      "fail_ratio": 0.72,
+      "error_count": 57,
+      "insuff_count": 15,
+      "total_qa": 100
+    },
+    {
+      "dataset": "conflict",
+      "round": "R3",
+      "instance_idx": 5,
+      "fail_ratio": 0.91,
+      "error_count": 49,
+      "insuff_count": 42,
+      "total_qa": 100
+    },
+    {
+      "dataset": "conflict",
+      "round": "R3",
+      "instance_idx": 6,
+      "fail_ratio": 0.85,
+      "error_count": 1,
+      "insuff_count": 84,
+      "total_qa": 100
+    },
+    {
+      "dataset": "conflict",
+      "round": "R3",
+      "instance_idx": 7,
+      "fail_ratio": 0.9,
+      "error_count": 7,
+      "insuff_count": 83,
+      "total_qa": 100
+    },
+    {
+      "dataset": "ttl",
+      "round": "R1",
+      "instance_idx": 2,
+      "fail_ratio": 0.82,
+      "error_count": 0,
+      "insuff_count": 82,
+      "total_qa": 100
+    },
+    {
+      "dataset": "ttl",
+      "round": "R1",
+      "instance_idx": 3,
+      "fail_ratio": 0.81,
+      "error_count": 0,
+      "insuff_count": 81,
+      "total_qa": 100
+    },
+    {
+      "dataset": "ttl",
+      "round": "R1",
+      "instance_idx": 4,
+      "fail_ratio": 1.0,
+      "error_count": 0,
+      "insuff_count": 100,
+      "total_qa": 100
+    },
+    {
+      "dataset": "ttl",
+      "round": "R1",
+      "instance_idx": 5,
+      "fail_ratio": 1.0,
+      "error_count": 0,
+      "insuff_count": 100,
+      "total_qa": 100
+    },
+    {
+      "dataset": "ttl",
+      "round": "R3",
+      "instance_idx": 1,
+      "fail_ratio": 0.47,
+      "error_count": 47,
+      "insuff_count": 0,
+      "total_qa": 100
+    },
+    {
+      "dataset": "ttl",
+      "round": "R3",
+      "instance_idx": 2,
+      "fail_ratio": 0.45,
+      "error_count": 45,
+      "insuff_count": 0,
+      "total_qa": 100
+    },
+    {
+      "dataset": "ttl",
+      "round": "R3",
+      "instance_idx": 3,
+      "fail_ratio": 0.44,
+      "error_count": 44,
+      "insuff_count": 0,
+      "total_qa": 100
+    }
+  ]
+}
